@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Victor Mushi | Pro AI Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+
+    <style>
+        :root {
+            --primary: #0a3d12;
+            --accent: #ffb300;
+            --bg: #f8faf8;
+            --white: #ffffff;
+            --text: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            display: flex;
+            height: 100vh;
+            color: var(--text);
+        }
+
+        /* Sidebar Styling */
+        #sidebar {
+            width: 300px;
+            background: var(--white);
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            position: absolute;
+            height: 100%;
+            left: -300px;
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        #sidebar.active { left: 0; }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .nav-group { padding: 15px 0; border-bottom: 1px solid #eee; }
+        .nav-label { padding: 10px 25px; font-size: 0.75rem; color: #888; text-transform: uppercase; font-weight: bold; }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover { background: #f0f7f0; color: var(--primary); }
+
+        /* Main Content */
+        #main { flex-grow: 1; display: flex; flex-direction: column; width: 100%; }
+
+        header {
+            background: var(--white);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu-btn { font-size: 24px; cursor: pointer; color: var(--primary); }
+
+        .content-body { padding: 25px; overflow-y: auto; flex-grow: 1; }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+
+        /* Learning Hub Grid */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .hub-item {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hub-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+        /* Chat UI */
+        #chatMessages {
+            height: 350px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .input-box { display: flex; gap: 10px; }
+        input, select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3); z-index: 1000;
+        }
+        #overlay.active { display: block; }
+
+        .social-link { color: var(--primary); font-weight: bold; text-decoration: none; display: block; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<div id="sidebar">
+    <div class="sidebar-header">
+        <div style="font-size: 1.4rem;">VICTOR MUSHI</div>
+        <div style="font-size: 0.8rem; opacity: 0.8;">Premium AI Solutions</div>
+    </div>
+    
+    <div class="nav-group">
+        <div class="nav-label">Core Features</div>
+        <nav class="nav-links">
+            <a onclick="showSection('processor')">📄 Study Processor</a>
+            <a onclick="showSection('chat')">💬 AI Chatroom</a>
+        </nav>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-label">Learning Hub</div>
+        <nav class="nav-links">
+            <a onclick="alert('Forex module coming soon!')">📈 Forex Trading</a>
+            <a onclick="alert('Binance module coming soon!')">🪙 Binance & Crypto</a>
+            <a onclick="alert('Health Tips module coming soon!')">🍎 Health Tips</a>
+            <a onclick="alert('Content Creation module coming soon!')">🎥 Content Creation</a>
+            <a onclick="alert('Dating module coming soon!')">❤️ Dating & Relationships</a>
+            <a onclick="alert('BioTech module coming soon!')">🧬 Biotechnology</a>
+        </nav>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-label">Talk to Creator</div>
+        <div style="padding: 10px 25px; font-size: 0.9rem;">
+            <a href="mailto:victormushi409@gmail.com" class="social-link">📧 Email Me</a>
+            <a href="https://wa.me/255719401815" target="_blank" class="social-link">🟢 WhatsApp</a>
+            <div style="margin-top: 10px; border-top: 1px solid #eee; pt-10">
+                <a href="#" class="social-link">🎵 TikTok</a>
+                <a href="#" class="social-link">📸 Instagram</a>
+                <a href="#" class="social-link">📺 YouTube</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="main">
+    <header>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <div style="font-weight: bold; color: var(--primary); letter-spacing: 1px;">VICTOR MUSHI HUB</div>
+        <div style="font-size: 0.7rem; background: var(--accent); padding: 4px 8px; border-radius: 4px;">PRO</div>
+    </header>
+
+    <div class="content-body">
+        
+        <div id="processor-sec" class="card">
+            <h3>Smart Study Processor</h3>
+            <p style="color: #666;">Analyze clinical notes or textbooks using Gemini AI.</p>
+            <div style="border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 8px;">
+                <input type="file" id="fileInput" accept=".pdf,.txt">
+                <div id="loader" style="display:none; color: var(--primary); margin-top:10px; font-weight:bold;">Processing with Gemini...</div>
+            </div>
+            <div class="hub-grid" style="margin-top: 20px;">
+                <button onclick="processFile('summary')" style="background:var(--primary); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer;">Summary</button>
+                <button onclick="processFile('flashcards')" style="background:var(--primary); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer;">Flashcards</button>
+                <button onclick="processFile('quiz')" style="background:var(--primary); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer;">Quiz</button>
+            </div>
+            <div id="outputDisplay" style="margin-top:20px; padding:15px; background:#f4f4f4; border-radius:8px; display:none; white-space: pre-wrap;"></div>
+        </div>
+
+        <div id="chat-sec" class="card" style="display: none;">
+            <h3>Multi-Language AI Assistant</h3>
+            <div id="chatMessages"></div>
+            <div class="input-box">
+                <select id="chatLang">
+                    <option value="English">English</option>
+                    <option value="Swahili">Swahili</option>
+                    <option value="Chagga">Chagga</option>
+                </select>
+                <input type="text" id="chatInput" placeholder="Type your question..." style="flex-grow: 1;">
+                <button id="sendBtn" style="background:var(--primary); color:white; border:none; padding:0 20px; border-radius:6px; cursor:pointer;">Ask</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Explore Learning Modules</h3>
+            <div class="hub-grid">
+                <div class="hub-item">📈<br>Forex</div>
+                <div class="hub-item">🪙<br>Binance</div>
+                <div class="hub-item">🍎<br>Health</div>
+                <div class="hub-item">🎥<br>Content</div>
+                <div class="hub-item">❤️<br>Dating</div>
+                <div class="hub-item">🧬<br>BioTech</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type="module">
+    import { GoogleGenerativeAI } from "@google/generative-ai";
+
+    // API CONFIG
+    const API_KEY = "AIzaSyCpZ6b-o_-c65AVjklO-T4FDRzgM1wqcUg";
+    const genAI = new GoogleGenerativeAI(API_KEY);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
+    // NAVIGATION
+    window.toggleMenu = () => {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    };
+
+    window.showSection = (id) => {
+        document.getElementById('processor-sec').style.display = id === 'processor' ? 'block' : 'none';
+        document.getElementById('chat-sec').style.display = id === 'chat' ? 'block' : 'none';
+        window.toggleMenu();
+    };
+
+    // AI CHAT
+    async function handleChat() {
+        const input = document.getElementById('chatInput');
+        const box = document.getElementById('chatMessages');
+        const lang = document.getElementById('chatLang').value;
+        if(!input.value) return;
+
+        const val = input.value;
+        box.innerHTML += `<div style="margin-bottom:10px;"><b>You:</b> ${val}</div>`;
+        input.value = "";
+
+        try {
+            const prompt = `System: You are Victor Mushi's AI assistant. Answer in ${lang}. User: ${val}`;
+            const result = await model.generateContent(prompt);
+            const response = await result.response;
+            box.innerHTML += `<div style="color:var(--primary); margin-bottom:10px;"><b>AI:</b> ${response.text()}</div>`;
+        } catch (e) {
+            box.innerHTML += `<div style="color:red;">Error: ${e.message}</div>`;
+        }
+        box.scrollTop = box.scrollHeight;
+    }
+    document.getElementById('sendBtn').onclick = handleChat;
+
+    // FILE PROCESSOR
+    window.processFile = async (type) => {
+        const fileInput = document.getElementById('fileInput');
+        const loader = document.getElementById('loader');
+        const display = document.getElementById('outputDisplay');
+        
+        if(!fileInput.files[0]) return alert("Please upload a file!");
+
+        loader.style.display = "block";
+        display.style.display = "none";
+
+        try {
+            const file = fileInput.files[0];
+            let text = "";
+            if(file.type === "application/pdf") {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+                for(let i=1; i<=pdf.numPages; i++){
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    text += content.items.map(s => s.str).join(" ");
+                }
+            } else { text = await file.text(); }
+
+            const prompt = `Analyze this text and provide a ${type}: ${text.substring(0, 8000)}`;
+            const result = await model.generateContent(prompt);
+            display.innerText = (await result.response).text();
+            display.style.display = "block";
+        } catch (e) { alert("AI Error: " + e.message); }
+        loader.style.display = "none";
+    };
+</script>
+
+</body>
+</html>
